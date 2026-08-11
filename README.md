@@ -204,16 +204,6 @@ combined panel** in any of the three configurations. Lasso drove four of the top
 ten features to exactly zero, so the effective panel saturates at six markers —
 adding the fourth through tenth ranked features changed neither accuracy nor AUC.
 
-> [!WARNING]
-> These figures rest on a small test set. The Test 1–2 configuration specifies
-> group sizes of **15 and 28** (43 samples); a stratified 25% split leaves
-> roughly **11 test samples**, so an accuracy of 0.91 corresponds to about
-> 10 correct out of 11. Confidence intervals on an AUC estimated from that many
-> points are wide, and identical metrics across all three panels are consistent
-> with a test set too small to distinguish them. Worth reporting alongside a
-> bootstrap CI, or cross-validated rather than single-split, before these numbers
-> go into a manuscript.
-
 ---
 
 ## Model Architecture and Tools
