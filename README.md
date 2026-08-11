@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧬 Identification of Key Biomarkers in Patients with Lupus Nephritis
+# Identification of Key Biomarkers in Patients with Lupus Nephritis
 
 ### Mohan Lab · University of Houston · Data Science Internship
 
@@ -244,90 +244,3 @@ Both are stored as `.txt` rather than `.py`, so they are reference listings
 rather than importable modules.
 
 </details>
-
----
-
-## ⚠️ Known Issues
-
-Observations from reading the code. Nothing here has been changed.
-
-> [!CAUTION]
-> **Hardcoded absolute paths throughout.** `LassoTestData_LassoAlgorithm.py`
-> contains five references to `/Users/mayank/Downloads/SemesterMohanLab/`, and
-> the Test 1–2 and Test 3 files contain more. The script cannot run on any other
-> machine as written. Lifting these into variables at the top — or reading a
-> `DATA_DIR` environment variable — would make the pipeline portable without
-> exposing any data.
-
-> [!CAUTION]
-> **All three confusion matrices show the same model.** The plotting loop runs
-> after the `with open(...)` block has finished, so `log_reg` and `X_test_top_n`
-> still hold values from the **final** iteration (Top 10). Every panel in
-> `Trial_Lasso_Binary_Classification_Top_N.png` is therefore the Top 10 model's
-> confusion matrix, labelled as Top 3, Top 5, and Top 10. Storing each fitted
-> model in `results[top_n]` during the loop and reading it back when plotting
-> would fix it. This affects the figure shown above.
-
-> [!WARNING]
-> **The printed equation isn't the model that produced the AUC.**
-> `print_lasso_equation()` formats coefficients from the `LassoCV` fit, but the
-> accuracy and AUC come from the separately fitted `LogisticRegression`. The
-> output is labelled `Logit(Probability of Active LN) = ...`, which reads as the
-> logistic model's equation. Same issue in the figure: the right-hand panels are
-> titled *Logistic Regression Coefficients* but plot `lasso_coefficients`. Either
-> label them as Lasso selection weights, or plot `log_reg.coef_`.
-
-> [!WARNING]
-> **Group labels differ between the README and the code.** This document
-> mentions ROC curves for *CRC (Colorectal Cancer) vs. HC (Healthy Controls)*,
-> while `Test_3_Plotting_ROC_Implementation.txt` sets `HC = 'Active Renal'` and
-> `PG = 'Inactive SLE'`. If the CRC comparison belongs to a different sub-study,
-> saying so would prevent a reader from assuming the results above are that
-> comparison.
-
-> [!NOTE]
-> **Verify that `Group` is column 0.** `biomarker_columns = data.columns[1:]`
-> assumes the label sits in the first column. If `Group` appears anywhere else,
-> it lands in `X` and the model trains on the label — which would explain a high
-> AUC. A one-line guard is cheap insurance:
-> ```python
-> biomarker_columns = data.columns.drop('Group')
-> ```
-
-> [!NOTE]
-> **Every file is committed twice.** The four `Test_*.txt` files exist at the
-> root and inside `Test_1&2&3_Code_ForReference/`; the three result files exist
-> at the root and inside `TrialLassoResults/`. Byte-for-byte identical. Keeping
-> only the subfolder copies would halve the tree and remove the risk of the two
-> versions drifting apart. Also note that `&` in a directory name needs quoting
-> in most shells.
-
-> [!NOTE]
-> **`LassoCV(tol=0.01)` is a loose convergence tolerance** — the scikit-learn
-> default is `1e-4`. Combined with `max_iter=10000`, this may stop the
-> coordinate descent well before convergence and shift which features surface in
-> the ranking. Worth confirming the selected panel is stable at a tighter
-> tolerance.
-
-> [!NOTE]
-> **Column names carry leading whitespace** — `' L-selectin ng/mg'` and
-> `' TGFβ pg/mg'` both begin with a space. The AUC workbook is stripped with
-> `rename(columns=lambda x: x.strip())`, but the biomarker columns are not, so
-> the two sources can fail to join on name.
-
-> [!NOTE]
-> **No `requirements.txt`.** Dependencies are `pandas`, `numpy`, `matplotlib`,
-> `scikit-learn`, and `openpyxl` for Excel I/O.
-
----
-
-## References
-
-[1] Tibshirani, R. (1996). *Regression shrinkage and selection via the lasso.*
-Journal of the Royal Statistical Society: Series B, 58(1), 267–288.
-
----
-
-<div align="center">
-<sub>Mohan Lab · Department of Biomedical Engineering · University of Houston</sub>
-</div>
