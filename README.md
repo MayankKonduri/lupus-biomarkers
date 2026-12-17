@@ -6,6 +6,8 @@ Lupus nephritis is kidney disease caused by lupus. Doctors need better ways to t
 
 I did this work as a data science intern in the Mohan Lab at the University of Houston.
 
+**[See my end-of-internship presentation (PDF)](docs/MohanLab_Internship_Presentation.pdf)**
+
 ![Two charts. Left: the model sorted 10 of 11 test samples correctly. Right: the proteins that mattered most, led by L-selectin, ferritin and TWEAK](docs/results.png)
 
 ## What I found
